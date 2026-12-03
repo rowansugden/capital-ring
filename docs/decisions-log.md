@@ -1,5 +1,30 @@
 # Decisions log
 
+## 2026-12-03 — A home-screen icon, simplified and drawn in code; the site opens as an app
+
+So the site can be saved to an iPhone's home screen with a proper icon, the pages link an
+`apple-touch-icon.png` (180 px, which is what iOS uses), a favicon, and a web manifest naming 192
+and 512 px icons for Android.
+
+The design is a fingerpost with a ring on top, which nods to the Capital Ring. It started as a fuller
+illustration (`app_icon.png`, five arms with a symbol each, drawn in 3D). Shrunk to 60 px, as it
+appears on a home screen, the arms and symbols blurred together. The site uses a flat redrawing
+of it instead, with two large arms (a walker and a tree) and a big ring, which still reads at 16 px.
+A first try at a Big Ben in a ring of arrows, after the route's own waymarks, was dropped for it.
+
+`icon.py` draws it with Pillow on a unit square at 2048 px, then shrinks it to each size, so no
+image files sit in git and a tweak is a change to a few numbers. It has two colourways:
+`"sky"` (in use: a blue gradient, dark green post, cream edging) and `"waymark"` (the whole sign in
+white on green). `ICON_STYLE` picks between them. The icons have no transparency, which iOS would
+fill with black, and the background runs to the edges because the OS rounds the corners itself.
+The arms reach close to the sides, so the manifest doesn't mark the icons as `maskable`: Android's
+circular crop would clip the arrow points.
+
+The manifest sets `"display": "standalone"`, so the saved site opens full-screen without Safari's
+toolbars. That is safe because the phone layout already pads for the safe-area insets and the
+photos page has its own link back to the map. Printable maps open in a new tab, which iOS shows as
+a sheet over the app. To keep Safari's toolbars, change `display` to `"browser"`.
+
 ## 2026-12-03 — The photos page couldn't scroll on a phone
 
 The photos page loads `app.css` for the fonts and colours. On phones that stylesheet also sets

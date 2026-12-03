@@ -27,6 +27,10 @@
       unchanged by pixel-diffing five states before and after.
 - [ ] Try it on a real iPhone in Safari: the emulation was Chrome's engine, not WebKit. Worth checking
       the sheet's drag, `dvh` under Safari's collapsing toolbar, and the safe-area insets.
+- [x] A home-screen icon (a ring-topped fingerpost, simplified from `app_icon.png`) and a manifest,
+      so the site can be saved to a phone's home screen and opens full-screen.
+- [ ] Save it to a real iPhone's home screen once deployed: check the icon, and that the full-screen
+      mode leaves the status bar clear.
 - [ ] "Where am I?": a locate button (MapLibre's GeolocateControl) showing your position on the route.
       Needs HTTPS, so it comes with publishing.
 - [ ] Installable from Safari: a web app manifest, home-screen icon and `display: standalone`, plus a

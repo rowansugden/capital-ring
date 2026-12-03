@@ -3,6 +3,7 @@ Tests for building the interactive map's data: the stage properties, the sidebar
 """
 
 import json
+import re
 
 import geopandas as gpd
 from shapely.geometry import box
@@ -102,6 +103,25 @@ def test_build_site_writes_every_file_the_page_loads(walk, tmp_path):
         assert (site / "data" / f"{name}.geojson").exists(), name
         # The page's script and the build agree on the list of files.
         assert f'"{name}"' in (site / "app.js").read_text()
+
+
+def test_every_icon_the_pages_and_manifest_name_is_built(walk, tmp_path):
+    """
+    The pages' icon links and the home-screen manifest's icons all point at files the build writes.
+    """
+
+    site = tmp_path / "site"
+    build_site(walk, site_dir=site, maps_dir=tmp_path / "no_maps", photo_dir=tmp_path / "no_photos")
+
+    manifest = json.loads((site / "manifest.webmanifest").read_text())
+    named = {icon["src"] for icon in manifest["icons"]}
+    for page in ("index.html", "photos.html"):
+        head = (site / page).read_text().split("</head>")[0]
+        assert 'rel="manifest" href="manifest.webmanifest"' in head, page
+        named |= set(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"', head))
+    assert "apple-touch-icon.png" in named
+    for name in named:
+        assert (site / name).exists(), name
 
 
 def test_the_guide_carries_the_printable_maps_colours_and_figures(walk, tmp_path):

@@ -59,6 +59,9 @@ Rounded boxes are commands; cylinders are files on disk.
 - `site.py` — the interactive map's data. Writes `site/data/*.geojson`, `guide.json` and
   `photos.json` (placed, without coordinates), copies in the pages (`web/`), any rendered PNGs and
   the photos.
+- `icon.py` — the home-screen icon and favicon: a ring-topped fingerpost with two arms (a walker and
+  a tree). Drawn with Pillow at build time in each size the pages and `web/manifest.webmanifest`
+  name, so no image files are kept for it. Two colourways, picked by `ICON_STYLE`.
 - `web/` — `index.html`, `app.css`, `app.js`: MapLibre GL from a CDN, no build step. The photos
   page is separate: `photos.html`, `photos.css` (on top of `app.css`) and `photos.js`. At 760 px wide
   or less the page switches to a phone layout: a full-screen map with the panel as a bottom sheet.

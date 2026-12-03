@@ -26,6 +26,7 @@ from matplotlib.colors import to_hex
 from shapely.geometry import Point
 
 from capital_ring.greens import load_source
+from capital_ring.icon import write_icons
 from capital_ring.maps import (
     BASEMAP_FADE,
     GREEN_BACKDROP,
@@ -400,11 +401,12 @@ def build_guide(walk, summary, stage_entries, maps_dir):
 
 def copy_static(site_dir):
     """
-    Copy the page, its stylesheet and its script from the package into `site_dir`.
+    Copy the pages, their stylesheets and scripts, and the home-screen manifest into `site_dir`.
     """
 
     web = resources.files("capital_ring") / "web"
-    for name in ("index.html", "app.css", "app.js", "photos.html", "photos.css", "photos.js"):
+    pages = ("index.html", "app.css", "app.js", "photos.html", "photos.css", "photos.js", "manifest.webmanifest")
+    for name in pages:
         (site_dir / name).write_bytes((web / name).read_bytes())
 
 
@@ -485,6 +487,7 @@ def build_site(walk, site_dir=SITE_DIR, maps_dir=OUTPUT_DIR, photo_dir=PHOTO_DIR
     sizes = {f"{name}.geojson": write_geojson(layer, data_dir / f"{name}.geojson") for name, layer in layers.items()}
 
     copy_static(site_dir)
+    write_icons(site_dir)
     copy_printable_maps(Path(maps_dir), site_dir)
     guide = build_guide(walk, summary, stage_entries, Path(maps_dir))
     text = json.dumps(guide, separators=(",", ":"), ensure_ascii=False)
