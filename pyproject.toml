@@ -1,0 +1,61 @@
+[project]
+name = "capital-ring"
+version = "0.1.0"
+description = "An interactive map and printable stage maps of the Capital Ring walk and the parks along it"
+readme = "README.md"
+authors = [
+    { name = "Rowan Sugden", email = "rowan.sugden@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "contextily>=1.7.1",
+    "geopandas>=1.2.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "osmnx>=2.2.0",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "playwright>=1.65.3",
+    "pyarrow>=26.0.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+import-green-spaces = "capital_ring.cli.import_green_spaces:main"
+import-photos = "capital_ring.cli.import_photos:main"
+render-maps = "capital_ring.cli.render_maps:main"
+build-site = "capital_ring.cli.build_site:main"
+serve-site = "capital_ring.cli.serve_site:main"
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+# Notebooks are exploratory; keep them out of the lint.
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle errors and pyflakes (unused/undefined names); I: import order; B: likely bugs;
+# D: docstrings (Google convention), so every module and public function needs one.
+select = ["E", "F", "I", "B", "D"]
+# The house docstring style puts the opening quotes on their own line, allows a
+# blank line after the docstring, and lets a summary wrap onto a second line — which is the
+# opposite of these pydocstyle rules. D213 (summary on the second line) is the matching one.
+ignore = ["D200", "D202", "D205", "D212"]
+extend-select = ["D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

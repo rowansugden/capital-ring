@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>The Capital Ring — parks along the way</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="layout">
+  <aside id="controls">
+    <!-- Phones only: the grip of the bottom sheet the panel becomes there. Hidden on wider screens. -->
+    <button id="sheet-handle" type="button" aria-label="Show the figures and parks" aria-expanded="false"><span></span></button>
+
+    <header>
+      <h1>The Capital Ring</h1>
+      <p class="sub" id="status">Loading the walk…</p>
+      <p class="intro">
+        The Capital Ring is a circular walk round inner London, through its suburbs, roughly 125 km
+        long and officially divided into 15 stages. It links parks, woods, commons and nature reserves by riversides and
+        old railway lines, and every stage starts and finishes near a station.
+      </p>
+      <details class="story">
+        <summary>About this map</summary>
+        <p>
+          I first heard of the Capital Ring route from a friend in the autumn of 2026. He was walking it with a
+          friend of his: at weekends they would travel in from opposite sides of London, meet, and
+          carry on where they had left off. I decided to walk it myself, ticking off the stages with
+          whoever wanted to join me for each leg.
+        </p>
+        <p>
+          London is a city I don't know well, and I have always been curious to get to know it
+          better. So one weekend, at a loose end with nothing planned, I took the train in and began
+          the first stage at Woolwich on a brilliant, crisp autumn morning. On that first leg you
+          quickly realise how much green space there is in London, and how varied the landscape is,
+          giving you impressive views of both the central London skyline and the surrounding
+          countryside.
+        </p>
+        <figure id="story-photo" hidden>
+          <a href="photos.html"><img alt="" loading="lazy"></a>
+        </figure>
+        <p>
+          This map is a little side project of mine: a way to explore the route and get a quick feel
+          for it as a whole. The route is built so much around London's parks and green spaces that
+          I thought it would be a nice way to see it, through the lens of that green space.
+        </p>
+        <p id="photos-link" hidden><a href="photos.html">Photos from the walk →</a></p>
+      </details>
+    </header>
+
+    <section id="nav-section">
+      <div class="stage-nav">
+        <button id="prev" type="button" aria-label="Previous stage" title="Previous stage (←)">‹</button>
+        <select id="stage" aria-label="Stage"></select>
+        <button id="next" type="button" aria-label="Next stage" title="Next stage (→)">›</button>
+      </div>
+      <p class="hint">
+        <span class="for-keys">← and → step round the ring, Esc zooms out to the whole of it. Click a stage on the map to go to it.</span>
+        <span class="for-touch">Tap a stage on the map to go to it, or a park to see what it is.</span>
+      </p>
+    </section>
+
+    <section>
+      <h2 id="figures-heading">The whole ring</h2>
+      <dl class="figures" id="figures"></dl>
+    </section>
+
+    <section id="stages-section">
+      <h2>Stages</h2>
+      <div id="stage-list" class="rows"></div>
+    </section>
+
+    <section>
+      <h2>Parks along the way</h2>
+      <div class="segmented" id="park-order">
+        <button data-value="walk" class="on" type="button">Walking order</button>
+        <button data-value="size" type="button">Largest first</button>
+      </div>
+      <div id="park-list" class="rows"></div>
+      <p class="hint" id="park-hint"></p>
+    </section>
+
+    <section>
+      <h2>Key</h2>
+      <div class="key" id="key"></div>
+    </section>
+
+    <section class="actions">
+      <a id="printable" class="button primary" target="_blank" rel="noopener" hidden>Printable map</a>
+      <button id="download-png" type="button">Save PNG</button>
+    </section>
+
+    <footer>
+      <p class="hint" id="provenance"></p>
+    </footer>
+  </aside>
+
+  <main id="map-pane">
+    <div id="map"></div>
+    <div id="tooltip" hidden></div>
+    <div id="spinner" hidden><span>Loading…</span></div>
+    <div id="map-caption">
+      <h2 id="map-title"></h2>
+      <p id="map-subtitle"></p>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

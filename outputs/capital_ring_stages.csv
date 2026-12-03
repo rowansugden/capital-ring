@@ -1,0 +1,16 @@
+stage,from_place,to_place,km,parks_crossed,km_in_parks,percent_in_parks
+1,Woolwich Foot Tunnel,Falconwood,10.0,12,6.7,67.1
+2,Falconwood,Grove Park,5.8,5,0.9,15.8
+3,Grove Park,Crystal Palace,13.5,8,6.2,45.9
+4,Crystal Palace,Streatham Common,6.7,6,3.1,45.9
+5,Streatham Common,Wimbledon Park,9.0,3,2.6,28.6
+6,Wimbledon Park,Richmond Bridge,11.1,7,8.1,73.2
+7,Richmond Bridge,Osterly Lock,6.3,2,0.8,13.1
+8,Osterley Lock,Greenford,8.1,7,4.0,50.1
+9,Greenford,South Kenton,8.9,5,2.6,29.2
+10,South Kenton,Hendon Park,10.1,4,3.7,37.0
+11,Hendon,Highgate,8.5,8,5.4,63.4
+12,Highgate,Stoke Newington,8.8,6,5.3,59.7
+13,Stoke Newington,Hackney Wick,6.1,6,2.5,41.4
+14,Hackney Wick,Beckton District Park,7.7,5,3.5,44.8
+15,Beckton District Park,Woolwich,6.1,2,0.7,12.1

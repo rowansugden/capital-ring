@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>The Capital Ring — photos from the walk</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="photos.css">
+</head>
+<body class="photos-page">
+
+<header>
+  <p class="back"><a href="./">← Back to the map</a></p>
+  <h1>Photos from the walk</h1>
+  <p class="sub" id="status">Loading the photos…</p>
+</header>
+
+<main id="gallery"></main>
+
+<dialog id="viewer" aria-label="Photo">
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" id="viewer-prev" aria-label="Previous photo">‹</button>
+  <button type="button" id="viewer-next" aria-label="Next photo">›</button>
+  <button type="button" id="viewer-close" aria-label="Close">×</button>
+</dialog>
+
+<script src="photos.js"></script>
+</body>
+</html>

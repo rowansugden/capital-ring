@@ -1,0 +1,144 @@
+stage,km,name,crosses,metres_on_route,area_ha
+1,2.3,Maryon Park,True,541.1,12.4
+1,2.8,Gilbert's Pit,False,0.0,5.2
+1,2.9,Maryon Wilson Park,True,614.2,12.4
+1,3.0,Deer enclosure,False,0.0,0.4
+1,3.6,Charlton Park,True,775.3,16.7
+1,4.7,Hornfair Park,True,326.4,9.9
+1,5.2,Woolwich Common,True,750.5,47.9
+1,6.3,Eltham Common,True,153.2,1.7
+1,6.4,Castlewood,True,510.4,18.0
+1,7.0,Castle Wood Rose Garden,False,0.0,0.1
+1,7.1,Jack Wood,True,559.2,21.9
+1,7.8,Oxleas Meadow,True,170.0,10.6
+1,8.0,Oxleas Wood,True,802.9,42.2
+1,8.9,Shepherdleas Wood,True,975.7,25.2
+1,9.6,Eltham Park North,True,121.0,4.4
+2,0.0,Shepherdleas Wood,True,21.4,25.2
+2,0.1,Eltham Park South,True,785.0,17.3
+2,3.1,Eltham Palace,True,30.7,5.6
+2,3.7,Vista Field,False,0.0,8.8
+2,3.9,King John's Playing Field,False,0.0,3.1
+2,4.0,Eltham Palace Fields,False,0.0,17.1
+2,4.1,Great Meadow,True,86.3,8.5
+2,4.2,Harmony Wood,True,17.0,2.7
+2,5.7,Alice Thompson Close Nature Reserve,False,0.0,0.6
+3,0.4,Library Gardens,False,0.0,0.4
+3,1.0,Grove Park Nature Reserve,False,0.0,4.4
+3,1.0,Grove Park Nature Reserve,False,0.0,3.2
+3,1.0,Cox's Wood,False,0.0,0.9
+3,1.3,Reigate Road Open Space,False,0.0,0.3
+3,2.4,Downham Woodland Walk,True,1101.3,2.6
+3,2.8,Whitefoot Lane Playing Fields,False,0.0,7.2
+3,4.0,Beckenham Place Park,True,2261.4,98.0
+3,4.6,Ash Plantation,True,641.1,7.4
+3,5.2,Summerhouse Hill Wood,True,131.5,11.3
+3,6.1,Stumpshill Wood,True,122.0,6.0
+3,8.1,Cator Park,True,643.8,7.2
+3,10.0,Alexandra Recreation Ground,True,352.3,4.5
+3,11.5,Crystal Palace Park,True,1843.9,69.2
+4,1.0,Westow Park,True,480.8,2.6
+4,1.7,Upper Norwood Recreation Ground,True,346.2,7.8
+4,3.4,Biggin Woods,True,309.9,5.6
+4,4.1,Norwood Grove,True,718.1,12.1
+4,4.8,Streatham Common,True,1221.7,27.5
+4,4.8,Streatham Common Nature Reserve,True,569.3,13.7
+4,5.0,The Rock Garden,False,0.0,0.1
+4,5.1,The Rookery,False,0.0,1.8
+4,6.1,Streatham Memorial Garden,False,0.0,0.2
+5,1.5,Tooting Bec Common,True,1050.4,84.7
+5,4.4,Wandsworth Common,True,1321.5,72.7
+5,8.2,Durnsford Road Recreation Ground,True,203.5,3.5
+6,0.3,Wimbledon Park,True,952.7,17.9
+6,0.5,Waterfall Garden,False,0.0,0.1
+6,2.6,Putney Heath,True,2162.3,214.6
+6,3.1,Wimbledon Common,True,487.6,267.6
+6,3.1,Wimbledon Common,True,487.6,267.2
+6,5.0,Richardson Evans Memorial Playing Fields,False,0.0,15.6
+6,5.3,Richmond Park,True,4029.4,860.2
+6,6.1,Spankers Hill Wood,False,0.0,10.2
+6,6.5,King George V Plantation,False,0.0,0.3
+6,7.8,Queen Elizabeth's Plantation,False,0.0,10.5
+6,7.9,Sidmouth Wood,False,0.0,30.4
+6,9.6,Petersham Farm,False,0.0,2.1
+6,9.8,Petersham Meadows,True,280.9,9.1
+6,10.1,Buccleuch Gardens,True,207.5,0.9
+6,10.3,Terrace Gardens,False,0.0,3.2
+6,10.6,Gothic Gardens,False,0.0,0.0
+6,10.7,Rotary Gardens,False,0.0,0.4
+6,10.8,Bridge House Gardens,False,0.0,0.2
+6,10.9,Richmond Riverside,False,0.0,0.4
+7,0.6,Old Deer Park,True,100.8,135.9
+7,2.5,Syon Park,True,661.7,75.6
+7,5.1,Boston Manor Park,False,0.0,18.1
+7,6.3,Elthorne Park Extension,False,0.0,3.1
+7,6.3,Elthorne Waterside (Elthorne Rough),False,0.0,22.2
+8,0.0,Elthorne Park Extension,False,0.0,3.1
+8,0.3,Elthorne Waterside (Elthorne Rough),True,575.9,22.2
+8,1.3,St Margaret's Open Space,False,0.0,0.8
+8,1.3,Trumpers Field,False,0.0,3.0
+8,1.5,Jubilee Meadow and Blackberry Corner,False,0.0,7.8
+8,1.6,Brent River Park,True,559.5,2.9
+8,2.1,Hanwell Island,False,0.0,0.1
+8,2.2,Brent Meadow,True,213.4,2.5
+8,2.5,The Hobbayne,True,2.3,0.9
+8,2.8,Brent Lodge Park (Bunny Park),True,766.1,6.1
+8,4.5,Bittern's Field,True,380.8,4.6
+8,5.6,Perivale Park,True,1144.9,19.8
+8,5.9,Pear Tree Park,False,0.0,18.2
+8,7.2,Cayton Green Park,False,0.0,6.5
+9,0.2,Paradise Fields,True,440.3,10.5
+9,0.9,Horsenden Hill Open Space,False,0.0,44.6
+9,1.7,Horsenden Lower Thrifts Field,False,0.0,2.4
+9,1.8,Horsenden Hill Open Space,True,1465.1,34.5
+9,1.9,Elm Wood,True,63.5,0.8
+9,2.0,Hill Wood,True,131.7,6.6
+9,2.3,Elm Wood,False,0.0,4.3
+9,2.4,Horsenden Wood,True,778.7,9.6
+9,4.2,Ridding Lane Open Space,False,0.0,1.3
+9,7.5,Sheepcote Fields,False,0.0,4.3
+10,0.4,Preston Park,True,336.6,7.5
+10,2.3,Fryent Country Park,True,2648.2,106.1
+10,2.8,Barn Hill Open Space,True,650.6,20.6
+10,10.1,Hendon Park,True,19.3,13.1
+11,0.0,Hendon Park,True,200.2,13.1
+11,0.8,Brent Park,True,828.3,6.1
+11,3.3,Northway Gardens,True,505.8,3.0
+11,4.0,Lyttelton Playing Fields,True,735.9,9.6
+11,5.9,Cherry Tree Wood,True,450.5,5.5
+11,6.8,Highgate Wood,True,697.7,27.6
+11,6.8,Highgate Wood,True,697.7,30.1
+11,7.5,Queen’s Wood,True,650.6,21.2
+12,0.4,Parkland Walk Local Nature Reserve,True,2600.7,11.3
+12,1.9,Crouch Hill Park,False,0.0,1.0
+12,3.2,Finsbury Park,True,832.3,47.9
+12,3.5,McKenzie Flower Garden,True,79.4,0.3
+12,5.3,Woodberry Wetlands,False,0.0,10.7
+12,5.9,Spring Park,True,82.1,1.0
+12,6.9,Clissold Park,True,673.2,22.9
+12,8.1,Abney Park,True,595.1,12.4
+13,1.2,Springfield Park,True,391.1,13.5
+13,1.7,Walthamstow Marshes,True,844.1,35.8
+13,1.8,North Marsh,False,0.0,13.7
+13,2.6,Leyton Marsh,True,235.4,17.5
+13,3.3,Millfields Park,False,0.0,23.0
+13,3.4,Middlesex Filter Beds Nature Reserve,True,308.4,4.2
+13,4.4,North Marsh,False,0.0,59.8
+13,4.4,Hackney Marshes,False,0.0,95.4
+13,4.7,South Marsh,False,0.0,15.8
+13,5.0,Wick Woodland,False,0.0,11.1
+13,5.3,Canal Park,True,710.9,2.5
+13,5.3,Canal Park (North),True,591.8,1.9
+14,0.0,Canal Park,True,196.7,2.5
+14,0.8,Queen Elizabeth Olympic Park,True,487.0,113.6
+14,1.9,Greenway,True,420.2,1.8
+14,4.8,Greenway,True,1143.1,6.9
+14,5.3,Greenway Orchard Green Gym (Newham),False,0.0,0.1
+14,6.5,Beckton District Park,True,1185.2,31.6
+15,0.0,Beckton District Park,True,600.6,31.6
+15,0.2,Beckton Corridor,False,0.0,2.0
+15,0.9,New Beckton Park,True,118.4,6.7
+15,1.7,The Green,False,0.0,0.1
+15,2.4,Gallions Place,False,0.0,0.2
+15,4.2,Galleons Point Riverside Wildlife Area,False,0.0,0.3
+15,4.9,Royal Victoria Gardens,False,0.0,4.7

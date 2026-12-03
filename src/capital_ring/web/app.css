@@ -1,0 +1,505 @@
+/*
+ * The house style, in a browser: serif type, text in greys rather than black, nothing decorative,
+ * and the map the only thing on the page with saturated colour. Carried over from the
+ * Urban_Green_Spaces styling app, whose panel this is laid out like.
+ */
+
+:root {
+  --serif: "Iowan Old Style", Charter, Georgia, "DejaVu Serif", serif;
+  --title: #262626;      /* matplotlib grey 0.15 */
+  --label: #333333;      /* 0.2 */
+  --muted: #595959;      /* 0.35 */
+  --faint: #8c8c8c;
+  --rule: #e2e0db;
+  --panel: #faf9f6;      /* paper, not white: the map is the white thing */
+  --hover: #f1efe9;      /* a shade off the panel, for a clickable row under the cursor */
+  --current: #e9e6de;    /* the row for what the map is showing now */
+  --paper: #ffffff;
+  --accent: #2f6b3d;
+  /* Set from guide.json by app.js, so the page uses the printable maps' own colours. */
+  --route: #dc143c;
+  --on-route: #026f2e;
+  --backdrop: #97d492;
+  --water: #3f6fb5;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--serif);
+  color: var(--label);
+  background: var(--panel);
+}
+
+#layout {
+  display: flex;
+  height: 100%;
+}
+
+/* ---- Controls ---------------------------------------------------------- */
+
+#controls {
+  width: 340px;
+  flex: 0 0 340px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 22px 40px;
+  background: var(--panel);
+  border-right: 1px solid var(--rule);
+}
+
+#controls header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: normal;
+  color: var(--title);
+}
+
+#controls .sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+#controls .intro {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--label);
+}
+
+/* Why the map exists, folded away under the introduction so the stage picker stays near the top. */
+#controls .story {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--label);
+}
+
+#controls .story summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+#controls .story summary:hover { color: var(--title); }
+#controls .story p { margin: 8px 0 0; }
+#controls .story figure { margin: 12px 0 4px; }
+#controls .story figure img { display: block; width: 100%; height: auto; border-radius: 3px; }
+#controls .story a { color: var(--accent); }
+
+#controls section {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+#controls section[hidden] { display: none; }
+
+#controls h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+/* Set from app.js as one sentence a line. */
+#park-hint { white-space: pre-line; }
+
+/* Hints say "click" and name the keys where there is a mouse, and "tap" where there isn't. */
+.for-touch { display: none; }
+
+@media (hover: none) {
+  .for-keys { display: none; }
+  .for-touch { display: inline; }
+}
+
+/* The bottom sheet's grip exists only on phones (see the end of the file). */
+#sheet-handle { display: none; }
+
+select {
+  width: 100%;
+  padding: 6px 8px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--label);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+/* ---- Stage navigation -------------------------------------------------- */
+
+.stage-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.stage-nav select { flex: 1; min-width: 0; }
+
+.stage-nav button {
+  flex: 0 0 34px;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.stage-nav button:hover { color: var(--title); background: var(--hover); }
+
+/* ---- Figures ----------------------------------------------------------- */
+
+.figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.figures dt { color: var(--muted); }
+.figures dd { margin: 0; color: var(--title); font-variant-numeric: tabular-nums; }
+.figures dd .aside { color: var(--faint); font-size: 12px; }
+
+/* A share of a stage spent in parks, as a bar: the one figure worth seeing at a glance down a list. */
+.bar {
+  display: inline-block;
+  width: 44px;
+  height: 6px;
+  vertical-align: middle;
+  background: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--on-route);
+}
+
+/* ---- Lists of rows: stages, and parks ---------------------------------- */
+
+.rows { margin-top: 4px; }
+
+.segmented + .rows { margin-top: 10px; }
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 5px 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 0;
+  cursor: pointer;
+}
+
+.segmented button + button { border-left: 1px solid var(--rule); }
+.segmented button.on { color: var(--paper); background: var(--accent); }
+
+/* A row is a button, because clicking it moves the map — but it reads as a line of a list rather
+ * than as a control. */
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 4px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--label);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.row:hover { background: var(--hover); }
+.row.current { background: var(--current); }
+
+.row .lead {
+  flex: 0 0 34px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+  text-align: right;
+}
+
+.row .swatch {
+  flex: 0 0 10px;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.row .swatch.through { background: var(--on-route); }
+.row .swatch.past { background: var(--backdrop); }
+
+.row .name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A stage's name is the whole point of its row, so it wraps rather than being cut short. */
+.row .name.wrap { white-space: normal; }
+
+.row .share {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---- Key --------------------------------------------------------------- */
+
+.key {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 7px 10px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.key .mark { height: 12px; border-radius: 2px; }
+.key .mark.line { height: 3px; border-radius: 2px; }
+.key .mark.dot { width: 12px; height: 12px; border: 2px solid var(--paper); border-radius: 50%; box-shadow: 0 0 0 1px var(--rule); }
+
+/* ---- Actions ----------------------------------------------------------- */
+
+.actions { display: flex; gap: 8px; }
+
+.button, #controls .actions button {
+  display: inline-block;
+  padding: 7px 12px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--label);
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.button[hidden] { display: none; }
+.button.primary { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+
+#controls footer { margin-top: 22px; }
+
+/* ---- Map --------------------------------------------------------------- */
+
+#map-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+#map { position: absolute; inset: 0; }
+
+/*
+ * The title sits over the map, as a caption would over a plate — not in a bar above it. Central
+ * London is the busiest part of the map, right under the title, so it sits on a soft paper label:
+ * nearly opaque, blurring what shows through, with a hairline edge. The map underneath is left as
+ * it is.
+ */
+#map-caption {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 120px);
+  padding: 9px 22px 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 4px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+#map-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: normal;
+  color: var(--title);
+}
+
+#map-subtitle {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+#tooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: 260px;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+#tooltip .tip-name { color: var(--title); }
+#tooltip .tip-meta { font-size: 12px; font-style: italic; color: var(--muted); }
+
+#spinner {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.maplibregl-ctrl-attrib { font-family: var(--serif); }
+
+/*
+ * ---- Phones: the map fills the screen, and the panel is a sheet pulled up from the bottom ----
+ *
+ * Everything for phones is in here, so the desktop layout above is untouched. The sheet rests
+ * showing only its grip and the stage picker (`--peek`, measured by app.js), pulls up to show the
+ * figures, the parks and the rest, and drops back when a stage or park is chosen so the map can be
+ * seen. MapLibre's own controls ride just above it.
+ */
+
+@media (max-width: 760px) {
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  #layout { display: block; }
+  #map-pane { position: fixed; inset: 0; }
+
+  #controls {
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 82dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 18px calc(28px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.14);
+    transform: translateY(calc(82dvh - var(--peek, 120px) - env(safe-area-inset-bottom)));
+    transition: transform 0.28s ease;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+  }
+
+  #controls > * { flex: none; }
+  body.sheet-open #controls { transform: translateY(0); overflow-y: auto; }
+  #controls.dragging { transition: none; }
+
+  #sheet-handle {
+    order: -3;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 26px;
+    margin: 0 -18px;
+    padding: 0;
+    background: var(--panel);
+    border: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #sheet-handle span { width: 38px; height: 5px; border-radius: 3px; background: #cfccc4; }
+
+  /* In the sheet the stage picker comes first, so it is what shows when the sheet is down. The
+   * title is already on the map, so only the introduction stays, just below the picker. */
+  #controls #nav-section { order: -2; margin-top: 0; padding-top: 2px; border-top: 0; }
+  #controls header { order: -1; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  #controls header h1, #controls header .sub { display: none; }
+  #controls header .intro { margin-top: 0; }
+  #controls header .story summary { padding: 8px 0; font-size: 15px; }
+
+  /* Bigger targets for a finger. 16px stops iOS zooming the page when the select is tapped. */
+  select { font-size: 16px; }
+  .stage-nav select, .stage-nav button { min-height: 42px; }
+  .stage-nav button { flex-basis: 44px; font-size: 24px; }
+  .row { padding: 7px 4px; font-size: 15px; }
+  .segmented button { padding: 8px 0; font-size: 14px; }
+
+  /* The title shrinks to at most two lines, so it covers a strip of the map rather than a third of it. */
+  #map-caption {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 0 auto;
+    padding: 6px 14px 7px;
+    transform: none;
+  }
+
+  #map-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 16.5px;
+    line-height: 1.25;
+  }
+  #map-subtitle { margin-top: 2px; font-size: 12.5px; }
+
+  /* Pinch zooms, so the + and − buttons go; the scale and the attribution sit above the sheet. */
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { display: none; }
+  .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: calc(var(--peek, 120px) + env(safe-area-inset-bottom)); }
+
+  /* A tapped park's details: a card just above the sheet, not a tooltip by the finger. */
+  #tooltip.pinned {
+    left: 12px !important;
+    right: 12px;
+    top: auto !important;
+    bottom: calc(var(--peek, 120px) + env(safe-area-inset-bottom) + 34px);
+    max-width: none;
+    font-size: 14px;
+  }
+}

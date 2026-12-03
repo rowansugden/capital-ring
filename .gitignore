@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# The OSM snapshot (data/raw/) is tracked: the route and London's green spaces aren't regenerable
+# byte for byte (a re-fetch gives today's OSM), and the green spaces came from another project's
+# downloads. Anything else under data/ is scratch.
+data/*
+!data/raw/
+
+# The camera originals of the photos from the walks: several MB each, with their GPS position and
+# camera details. `import-photos` makes the web copies in data/raw/photos/, which are tracked.
+/photos/
+
+# The built interactive map (build-site): rebuilt from the code, data/raw/ and outputs/ by one
+# command, so a copy in git would only duplicate them. The rendered maps and CSVs in outputs/ are
+# tracked, so they can be seen on GitHub without running anything.
+site/
+
+# OS
+.DS_Store
+
+# Claude Code local session state
+.claude/
+
+# Personal Claude Code project instructions (kept local)
+CLAUDE.md
