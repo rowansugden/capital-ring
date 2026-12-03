@@ -14,8 +14,9 @@
 
 ## The interactive map
 
-- [ ] Decide how to publish it — GitHub Pages or similar, since `site/` is static. ~4 MB raw,
-      ~1 MB gzipped.
+- [x] Publish it: GitHub Pages, built and deployed by `.github/workflows/pages.yml` on every
+      push to `main`.
+- [ ] Turn on Pages (Settings → Pages → Source: "GitHub Actions") and check the first deploy.
 - [ ] A locator inset: where the stage sits on the ring, the one thing the printable maps still lack.
       The interactive map gets it for free by zooming out; the PNGs don't.
 - [ ] Walking-order distances on the whole-ring CSV still start at Abbey Mills (where the merged line

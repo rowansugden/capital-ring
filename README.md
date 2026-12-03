@@ -62,6 +62,14 @@ the map to go to it, and tap a park, on the map or in the list, to outline it an
 The built `site/` folder is static files only, so any static host can serve it as it is.
 `serve-site` is just a local server for it.
 
+### Publishing
+
+The site is published on GitHub Pages by `.github/workflows/pages.yml`. Every push to `main` runs
+the tests, runs `build-site` from what is in the repo, and deploys `site/`. The workflow fetches
+nothing and doesn't re-render the printable maps (that needs Chrome), so after changing them, run
+`render-maps` locally and commit `outputs/`. The same goes for photos: run `import-photos` and
+commit `data/raw/photos/`.
+
 ## Commands
 
 | Command | What it does |

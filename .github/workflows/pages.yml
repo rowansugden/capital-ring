@@ -1,0 +1,54 @@
+# Build the interactive map and publish it on GitHub Pages, on every push to main.
+#
+# The site is built from what is in the repo: the snapshot in data/raw/, the rendered maps in
+# outputs/ and the photos in data/raw/photos/. Nothing is fetched, and the printable maps are not
+# re-rendered here (that needs Chrome): run `render-maps` locally and commit outputs/ to change them.
+#
+# One-off setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits rather than cancelling one half-published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv publishes no moving major-version tag, so it is pinned to a release.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Test
+        run: uv run pytest -q
+      - name: Build the site
+        run: uv run build-site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

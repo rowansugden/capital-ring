@@ -1,5 +1,20 @@
 # Decisions log
 
+## 2026-12-03 — Published on GitHub Pages, built by a workflow rather than committed
+
+The site is static, so any static host would do. GitHub Pages is free for a public repo and sits
+beside the code. `site/` stays out of git: a workflow builds it on every push to `main` and deploys
+the result, so the published site can't drift from the code that made it.
+
+The build uses only what is committed (`data/raw/`, `outputs/`, `data/raw/photos/`), which is what
+making the project self-contained was for. It was checked by building from a fresh clone. The
+printable maps are *not* rendered in the workflow: that needs Chrome and the basemap tiles, and
+takes minutes, while `build-site` only copies the committed PNGs. The tests run before the build,
+so a red suite stops a deploy.
+
+The pages use relative paths only, so they work under the project's `/capital-ring/` path as
+well as at a domain's root.
+
 ## 2026-12-03 — Self-contained: the map style copied in, not installed from ../House_Style
 
 `house_style` was an editable path dependency on `../House_Style`, a folder beside this one on one

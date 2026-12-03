@@ -17,6 +17,7 @@ flowchart TD
     importp --> photos[("data/raw/photos/<br>web copies, in git")] --> build
     build --> site[("site/<br>page + data/*.geojson")]
     site --> serve(["serve-site"])
+    site -->|on push to main| pages(["pages.yml<br>GitHub Pages"])
 ```
 
 Rounded boxes are commands; cylinders are files on disk.
