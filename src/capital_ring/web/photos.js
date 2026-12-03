@@ -71,7 +71,7 @@ function render() {
     el("status").textContent = "No photos yet.";
     return;
   }
-  el("status").textContent = `${photos.length} photos`;
+  el("status").hidden = true; // only there for "Loading…" and "No photos yet."
 
   // One section per day, earliest first, then any photo with no date.
   const day = (photo) => (photo.taken ? photo.taken.slice(0, 10) : "");

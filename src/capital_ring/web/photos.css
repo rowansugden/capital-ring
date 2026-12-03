@@ -3,7 +3,14 @@
  * thumbnails, one section per walk, and a full-screen viewer for one photo at a time.
  */
 
-html, body.photos-page { height: auto; }
+/* app.css pins the map page in place on phones (`overflow: hidden`, so the map fills the screen and
+ * the panel slides over it). This is an ordinary scrolling page, so undo that here — this file is
+ * only loaded by photos.html, so the map page keeps its lock. */
+html, body.photos-page {
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
 
 .photos-page {
   max-width: 1100px;
@@ -82,6 +89,7 @@ html, body.photos-page { height: auto; }
 #viewer {
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* the visible height on iPhone, not the height behind Safari's toolbar */
   max-width: none;
   max-height: none;
   margin: 0;

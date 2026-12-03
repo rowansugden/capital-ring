@@ -1,5 +1,17 @@
 # Decisions log
 
+## 2026-12-03 — The photos page couldn't scroll on a phone
+
+The photos page loads `app.css` for the fonts and colours. On phones that stylesheet also sets
+`html, body { overflow: hidden; overscroll-behavior: none; }`, which pins the map page so the map
+fills the screen and the panel slides over it. The photos page inherited the lock: on an iPhone it
+was 3,660 px tall in a 659 px screen and wouldn't move. `photos.css`, loaded only by `photos.html`,
+now sets both back, so the map page keeps its lock. The viewer is also `100dvh` rather than `100vh`,
+which on iPhone runs under Safari's toolbar.
+
+Checked by swiping in an emulated iPhone 15 in Chrome (0 px before, 435 px after). Any new phone rule
+in `app.css` that isn't scoped to the map's elements will reach the photos page in the same way.
+
 ## 2026-12-03 — Published on GitHub Pages, built by a workflow rather than committed
 
 The site is static, so any static host would do. GitHub Pages is free for a public repo and sits
