@@ -12,6 +12,11 @@ against London's parks, in two forms:
 It grew out of a separate project Urban_Green_Spaces, where the route code and the printable
 maps were first written.
 
+For walking the ring, the Inner London Ramblers'
+[Capital Ring guides](https://innerlondonramblers.org.uk/ideasforwalks/capital-ring-guides.html)
+are probably the most useful resource: they have the most detailed maps and descriptions of each
+stage.
+
 ## Getting started
 
 ```sh
@@ -87,6 +92,8 @@ uv run ruff check
 ```
 
 See [docs/](docs/) for the reasoning behind the design, and [TODO.md](TODO.md) for what's next.
+[docs/toolset.md](docs/toolset.md) is the place to start for the mapping tools and data formats:
+what each one does, why it was chosen, and the alternatives.
 
 ## Where the data comes from
 
