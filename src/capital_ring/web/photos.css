@@ -20,20 +20,20 @@ html, body.photos-page {
 
 .photos-page header h1 {
   margin: 6px 0 0;
-  font-size: 26px;
+  font-size: 27px;
   font-weight: normal;
   color: var(--title);
 }
 
 .photos-page .sub {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
   color: var(--muted);
 }
 
 .photos-page a { color: var(--accent); }
-.photos-page .back { margin: 0; font-size: 14px; }
+.photos-page .back { margin: 0; font-size: 15px; }
 
 .photos-page section {
   margin-top: 28px;
@@ -43,7 +43,7 @@ html, body.photos-page {
 
 .photos-page h2 {
   margin: 0 0 14px;
-  font-size: 17px;
+  font-size: 18px;
   font-style: italic;
   font-weight: normal;
   color: var(--muted);
@@ -79,7 +79,7 @@ html, body.photos-page {
 
 .grid figcaption {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--label);
 }
@@ -118,7 +118,7 @@ html, body.photos-page {
 
 #viewer figcaption {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
   color: #e6e6e6;
   text-align: center;
