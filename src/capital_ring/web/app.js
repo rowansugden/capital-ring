@@ -48,14 +48,14 @@ const GREEN_OPACITY = 0.75;
 // about a quarter more of London on each side.
 const RING_ZOOM_OUT = 0.4;
 
-// Zoomed out to the whole ring, a hundred park names would be noise; they appear from here in.
+// Zoomed out to the full route, a hundred park names would be noise; they appear from here in.
 const RING_LABEL_MINZOOM = 12.5;
 const RING_END_LABEL_MINZOOM = 10;
 
 const state = {
   guide: null,
   data: {},
-  stage: 0,               // 0 is the whole ring
+  stage: 0,               // 0 is the full route
   order: "walk",          // the park list's order: "walk" or "size"
   highlighted: [],        // park_ids outlined on the map
   hoveredStage: null,
@@ -407,7 +407,7 @@ function show(n, { animate = true } = {}) {
     maxZoom: 15,
   });
   if (!camera) return;
-  // The whole ring is shown with some of London round it rather than fitted tight to the route. Not
+  // The full route is shown with some of London round it rather than fitted tight to the route. Not
   // on a phone, where the ring is small enough already.
   if (!n && !phone.matches) camera.zoom -= RING_ZOOM_OUT;
   if (animate) map.easeTo({ ...camera, duration: 900 });
@@ -457,7 +457,7 @@ function renderFigures() {
       `km ${stage.start_km.toFixed(1)} to ${(stage.start_km + stage.km).toFixed(1)} <span class="aside">of ${route.km.toFixed(1)}</span>`,
     ]);
   } else {
-    el("figures-heading").textContent = "The whole ring";
+    el("figures-heading").textContent = "The full route";
     rows.push(["Length", `${formatKm(route.km)} <span class="aside">in ${stageCount()} stages</span>`]);
     rows.push([
       "In parks",
@@ -891,7 +891,7 @@ function fillControls() {
   select.innerHTML = "";
   const ring = document.createElement("option");
   ring.value = "0";
-  ring.textContent = "The whole ring";
+  ring.textContent = "The full route";
   select.append(ring);
   for (const stage of state.guide.stages) {
     const option = document.createElement("option");

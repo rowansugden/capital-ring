@@ -60,11 +60,11 @@ def load_walk(
     """
     Everything the maps are drawn from, as one namespace.
 
-    - `route`: the whole ring as one line, lat/lon; `ring` is the same in metres (`ROUTE_CRS`).
+    - `route`: the full route as one line, lat/lon; `ring` is the same in metres (`ROUTE_CRS`).
     - `stages`: one row per signposted stage, in walking order, in metres.
     - `parks`: London's parks, lat/lon and whole; `parks_m` in metres, clipped to London's outline
       so green space stops where the data does rather than trailing raggedly past its edge.
-    - `along`: the parks along the whole ring; `along_by_stage`: the same per stage.
+    - `along`: the parks along the full route; `along_by_stage`: the same per stage.
     - `boroughs`, `outline`, `water`, `waterway`: the context drawn underneath, lat/lon.
 
     The route is fetched only if it isn't saved yet (or `refresh_route`); nothing else touches the
@@ -109,7 +109,7 @@ def km_in_parks(line, along):
     Measured against the *union* of the crossed parks, not by adding up each park's
     `metres_on_route`: OSM maps a wood or a meadow inside a park as a green space of its own, so a
     stretch through Sidmouth Wood is also a stretch through Richmond Park, and adding the two counted
-    it twice. Summed, stage 12 came out at 100% in parks and the whole ring at 58%; measured
+    it twice. Summed, stage 12 came out at 100% in parks and the full route at 58%; measured
     against the union they are 60% and 44%.
     """
 
@@ -136,7 +136,7 @@ def park_table(along, include_unnamed=False):
 
 def ring_summary(route, along):
     """
-    The whole ring's headline figures, as a dict: length, parks crossed, and how much is in one.
+    The full route's headline figures, as a dict: length, parks crossed, and how much is in one.
     """
 
     line = route.to_crs(ROUTE_CRS).geometry.iloc[0]
@@ -191,7 +191,7 @@ def stage_tables(stages, along_by_stage):
 
 def print_report(summary, table, buffer_m):
     """
-    Print the whole ring's summary and its ordered park list.
+    Print the full route's summary and its ordered park list.
     """
 
     print(f"\n{summary['name']} — {summary['km']:.1f} km, {summary['parts']} continuous part(s)")

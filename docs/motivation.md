@@ -29,7 +29,7 @@ interactive map, under "About this map".)
 
 Urban_Green_Spaces maps and measures green space in UK towns and cities
 from OpenStreetMap. Walking stage 1 of the Capital Ring raised the question "which parks does this
-walk actually go through?", and the answer grew there: first a list, then a map of the whole ring,
+walk actually go through?", and the answer grew there: first a list, then a map of the full route,
 then one map per stage with every park named. The route code and the stage maps were the most
 finished thing in that project, and the least like the rest of it — a route has no boundary, so it
 fits none of the per-place machinery — so they moved here to become a project of their own.

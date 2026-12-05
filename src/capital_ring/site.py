@@ -2,7 +2,7 @@
 Building the interactive map: a static site of one page, its script, and the data it draws.
 
 The page needs no server-side code. Everything a visitor can do — step between stages, zoom out to
-the whole ring, hover a park, click a row of the sidebar — is answered from files written here
+the full route, hover a park, click a row of the sidebar — is answered from files written here
 once, so the built `site/` folder can be opened from any static host as well as from `serve-site`.
 
 The data is split by what changes with the selected stage and what doesn't. Geometry is sent once
@@ -145,7 +145,7 @@ def park_entries(along, parks_m, km_offset=0.0):
     (the Greenway is two stretches). A folded row keeps the earlier meeting, the bigger area and
     the longer stretch inside, and remembers every `park_id`, so hovering it lights up both shapes.
 
-    `km_offset` is added to give a distance along the whole ring as well as along the stage.
+    `km_offset` is added to give a distance along the full route as well as along the stage.
     """
 
     shapes = parks_m.set_index("park_id").geometry
@@ -185,7 +185,7 @@ def park_entries(along, parks_m, km_offset=0.0):
 
 def ring_entries(stage_entries):
     """
-    The whole ring's park list: every stage's, in order, with a park met on two stages listed once.
+    The full route's park list: every stage's, in order, with a park met on two stages listed once.
     """
 
     seen, entries = set(), []
@@ -332,7 +332,7 @@ def build_guide(walk, summary, stage_entries, maps_dir):
     """
     Everything the sidebar shows that isn't geometry: the figures, the park lists, and the colours.
 
-    The ring's share in parks is summed from the stages rather than measured on the whole ring in
+    The ring's share in parks is summed from the stages rather than measured on the full route in
     one go, so the headline and the fifteen stage figures beneath it always add up.
     """
 

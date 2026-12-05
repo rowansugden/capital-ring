@@ -135,7 +135,7 @@ def test_route_from_elements_prefers_the_superroute_over_a_section(superroute_el
     """
     A response carrying both the parent and a section is named for the parent.
 
-    Picking by position instead would label the whole ring "Test Ring (Section 01)", which is
+    Picking by position instead would label the full route "Test Ring (Section 01)", which is
     what the first version of this did.
     """
 

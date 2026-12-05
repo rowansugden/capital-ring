@@ -1,5 +1,5 @@
 """
-The printable maps: the whole ring over London's green spaces, and one page per stage.
+The printable maps: the full route over London's green spaces, and one page per stage.
 
 Styled through `style` (title, legend, fonts, the route and park names), and in line with the
 interactive map: the same faded Positron street map underneath, its softer water, and London's edge

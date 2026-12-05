@@ -1,5 +1,5 @@
 """
-`render-maps`: the printable maps and CSVs — the whole ring, and one zoomed-in page per stage.
+`render-maps`: the printable maps and CSVs — the full route, and one zoomed-in page per stage.
 
 Prints the parks the route passes through in walking order, writes the same list to CSV with the
 per-stage tables beside it, and renders the overview map and the fifteen stage maps under

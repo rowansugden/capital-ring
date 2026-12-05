@@ -3,7 +3,7 @@
 The Capital Ring is a 126 km signposted walk round London in fifteen stages. This project maps it
 against London's parks, in two forms:
 
-- **An interactive map** of the whole ring and each stage. It uses the faded Positron street map
+- **An interactive map** of the full route and each stage. It uses the faded Positron street map
   as a background, draws the route in crimson, and shades the parks the path goes through in a
   deep green. A sidebar shows each stage's figures and its parks in walking order.
 - **Printable maps**: one overview of the ring, and one zoomed-in page per stage with every park
@@ -38,7 +38,7 @@ See [Where the data comes from](#where-the-data-comes-from) to refresh or rebuil
 
 ## The interactive map
 
-- Choose the whole ring or a stage from the sidebar, with ‹ and ›, or by clicking a stage on the
+- Choose the full route or a stage from the sidebar, with ‹ and ›, or by clicking a stage on the
   map. The ← and → keys step round the ring, and Esc zooms back out.
 - Each stage has its own URL (`#stage-6`), so you can link to one and the back button works.
 - The parks a stage goes through are shaded dark green once that stage is selected. On the whole
@@ -106,7 +106,7 @@ refresh goes wrong, `git restore data/raw` puts the committed copy back.
 
 | File | What it holds |
 |---|---|
-| `capital_ring.geojson` | The whole ring as one line, from the OSM superroute [relation 10952](https://www.openstreetmap.org/relation/10952), "Capital Ring" |
+| `capital_ring.geojson` | The full route as one line, from the OSM superroute [relation 10952](https://www.openstreetmap.org/relation/10952), "Capital Ring" |
 | `capital_ring_sections.geojson` | The fifteen signposted stages, one line each, in walking order, from the section relations it contains |
 
 Each file comes from one Overpass query by route name, made by `routes.py`. The current copies

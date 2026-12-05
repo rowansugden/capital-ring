@@ -120,7 +120,7 @@ def plot_route(ax, route, color=ROUTE_COLOR, linewidth=ROUTE_LINEWIDTH, label=No
     Line2D's `solid_capstyle`/`solid_joinstyle`, because geopandas draws a line GeoDataFrame as a
     `LineCollection`, which rejects the Line2D spelling.
 
-    `alpha` is for drawing the whole ring faintly behind the stage a map is about: the rest of the
+    `alpha` is for drawing the full route faintly behind the stage a map is about: the rest of the
     route is what says where the walk carries on.
     """
 
@@ -186,7 +186,7 @@ def label_features(
     Write each named feature's name on the map, nudged apart so none is hidden.
 
     Meant for a map zoomed in far enough that the names are the point of it — one stage, rather than
-    the whole ring. Features with no name are skipped; everything else gets a label, since one
+    the full route. Features with no name are skipped; everything else gets a label, since one
     silently dropped for want of room is worse than one sitting slightly off its feature.
 
     Call this *after* the axes' limits are final. Placement is measured in pixels through the axes'

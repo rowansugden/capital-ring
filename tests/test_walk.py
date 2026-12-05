@@ -12,7 +12,7 @@ def test_a_wood_inside_a_park_is_not_counted_twice(walk):
     The 100 m through Beta Wood is also 100 m through Alpha Park, so stage 1 has 200 m in parks, not 300.
 
     The regression: adding up each park's `metres_on_route` counted every stretch through a nested
-    wood or meadow twice, which put stage 12 at 100% in parks and the whole ring at 58% (really 44%).
+    wood or meadow twice, which put stage 12 at 100% in parks and the full route at 58% (really 44%).
     """
 
     along = walk.along_by_stage[1]
@@ -57,7 +57,7 @@ def test_park_table_drops_unnamed_features_unless_asked(walk):
 
 def test_ring_summary_counts_crossed_and_passed(walk):
     """
-    The headline figures for the whole ring: two parks entered, one passed, 200 m inside one.
+    The headline figures for the full route: two parks entered, one passed, 200 m inside one.
     """
 
     summary = ring_summary(walk.route, walk.along)

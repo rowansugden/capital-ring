@@ -147,7 +147,7 @@ block at the end of `app.css`. JavaScript that differs asks `phone.matches`. Tou
 off what the last press was made with (`pointerdown`'s `pointerType`), not the screen size, so a
 touchscreen laptop or an iPad with a trackpad behaves right press by press. It also catches the
 mouse events browsers make up after a tap, which had left a stale tooltip behind. The desktop was
-checked by screenshotting five states (whole ring, a stage, a park row hovered, a map tooltip, the
+checked by screenshotting five states (full route, a stage, a park row hovered, a map tooltip, the
 full page) before and after, and diffing them pixel by pixel.
 
 **What the phone gets.**
@@ -320,7 +320,7 @@ mapclassify, so the dependency was invisible until the tests here failed without
 
 ## 2026-12-03 — Km in parks was counting nested parks twice
 
-Each stage's "km in parks", and the whole ring's, was the sum of `metres_on_route` over every
+Each stage's "km in parks", and the full route's, was the sum of `metres_on_route` over every
 crossed feature. OSM maps a wood, meadow or nature reserve inside a park as a green space of its
 own, so a stretch through Sidmouth Wood was counted once for the wood and again for Richmond Park.
 Stage 12 came out at **100%** in parks (8.8 of 8.8 km), stage 6 at 96%, and the ring at **58%**.
@@ -371,7 +371,7 @@ removing each of this page's layers in turn (no change) and then swapping the ba
 the plain-paper background, there are none. They come from OpenFreeMap's own style, so there is
 nothing to fix here.
 
-**Distances round the whole ring start at stage 1's start**, the Woolwich Foot Tunnel. The merged
+**Distances round the full route start at stage 1's start**, the Woolwich Foot Tunnel. The merged
 route line starts wherever the bridged gap happened to be, at Abbey Mills partway through stage 14,
 which is what `capital_ring_parks.csv` still measures from. The sidebar sums stage offsets instead.
 
@@ -456,7 +456,7 @@ every stage's end is now exactly the next stage's start (0.0 m), and stage 15 cl
 stage 1.
 
 **Section 14 has a hole in the middle, not at its ends.** The closed stretch of Greenway at
-Abbey Mills (already handled for the whole ring by `bridge_route_gap`) breaks section 14 into two
+Abbey Mills (already handled for the full route by `bridge_route_gap`) breaks section 14 into two
 pieces. `bridge_route_gap` is no use here: it joins a line's two loose ends, which for a linear
 section are the start and finish of the walk — joining those would draw a 6 km shortcut and turn
 the stage into a loop. So `bridge_line_parts` joins the *pieces*, nearest pair of ends first, and
@@ -509,7 +509,7 @@ still double-counted in the area figures, which is the right place to leave it u
 reason to merge.
 
 
-## 2026-09-25 — Bridging a route's deliberate gaps, so the whole ring can be drawn
+## 2026-09-25 — Bridging a route's deliberate gaps, so the full route can be drawn
 
 The Capital Ring's relation leaves out 1,235 m of the Greenway at Abbey Mills because it is
 shut (see the entry below). Correct as a description of where you may walk today, wrong as a
