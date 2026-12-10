@@ -49,10 +49,11 @@ See [Where the data comes from](#where-the-data-comes-from) to refresh or rebuil
 
 ### Adding photos
 
-Put the camera originals in `photos/` (kept out of git) and run `uv run import-photos`, then
-`uv run build-site`. Each photo gets a 2000 px copy and an 800 px thumbnail in `data/raw/photos/`,
-with none of the camera's metadata (GPS included). Its time and position are read first and kept
-in `photos.json`, and the site uses them to caption it with its stage, how far in, and the park.
+Put the camera originals in `photos/` (kept out of git; sort them into folders inside it if you
+like) and run `uv run import-photos`, then `uv run build-site`. Two photos with the same file name
+in different folders are refused, since their copies would overwrite each other. Each photo gets
+a 2000 px copy and an 800 px thumbnail in `data/raw/photos/`, with none of the camera's metadata
+(GPS included). Its time and position are read first and kept in `photos.json`, and the site uses them to caption it with its stage, how far in, and the park.
 To add a caption of your own, or choose the photo shown in the sidebar, edit `caption` or set
 `featured` to `true` in `data/raw/photos/photos.json`. A re-import keeps both.
 - Hover over a park on the map to see its name, size, and how far the path runs through it. Hover

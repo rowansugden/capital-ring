@@ -52,7 +52,7 @@ Rounded boxes are commands; cylinders are files on disk.
   basemap. Water, London's outline and the fade match the web map. Also the single source
   of the colours, which `site.py` passes to the browser.
 - `photos.py` — the photos from the walks. `import_photos` makes a full-size copy and a thumbnail
-  of each original, upright and with no EXIF, after reading its time and GPS into `photos.json`
+  of each original (found in `photos/` or any folder inside it, written flat), upright and with no EXIF, after reading its time and GPS into `photos.json`
   (which also holds hand-written captions and the `featured` flag, kept across re-imports).
   `place_photos` matches a photo's position to the nearest stage within 300 m, how far into it,
   and the named park it is in or beside.

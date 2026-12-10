@@ -135,6 +135,56 @@ def test_reimport_keeps_captions_and_drops_photos_taken_out(originals, tmp_path)
     assert not (out / "img_0002.jpg").exists()
 
 
+def test_import_finds_photos_in_folders_and_writes_them_flat(originals, tmp_path):
+    """
+    Originals sorted into folders inside the source are imported, and their copies all go in one folder.
+    """
+
+    (originals / "stage 3").mkdir()
+    _write_photo(originals / "stage 3" / "IMG_0003.jpeg")
+    out = tmp_path / "photos"
+
+    entries = import_photos(originals, out)
+
+    assert sorted(entry["file"] for entry in entries) == ["img_0001.jpg", "img_0002.jpg", "img_0003.jpg"]
+    assert (out / "img_0003.jpg").exists()
+    assert (out / "img_0003_thumb.jpg").exists()
+
+
+def test_import_refuses_two_photos_with_the_same_name(originals, tmp_path):
+    """
+    The same file name in two folders is an error, and nothing already imported is touched.
+    """
+
+    out = tmp_path / "photos"
+    import_photos(originals, out)
+    before = (out / "photos.json").read_text()
+    (originals / "stage 3").mkdir()
+    _write_photo(originals / "stage 3" / "IMG_0001.JPG")
+
+    with pytest.raises(ValueError, match="img_0001.jpg"):
+        import_photos(originals, out)
+
+    assert (out / "photos.json").read_text() == before
+
+
+def test_import_from_a_folder_with_no_photos_keeps_the_copies(originals, tmp_path):
+    """
+    Pointing the import at a folder with no photos raises, rather than removing every existing copy.
+    """
+
+    out = tmp_path / "photos"
+    import_photos(originals, out)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+
+    with pytest.raises(ValueError, match="no photos"):
+        import_photos(empty, out)
+
+    assert len(load_manifest(out)) == 2
+    assert (out / "img_0001.jpg").exists()
+
+
 def test_place_photos_gives_the_stage_distance_and_smallest_park(walk):
     """
     A photo 300 m into stage 1, inside both Alpha Park and the Beta Wood within it, is at Beta Wood.
@@ -197,6 +247,18 @@ def test_import_photos_command_writes_the_copies(originals, tmp_path, capsys):
     assert import_photos_cli.main(["--source", str(originals), "--photo-dir", str(out)]) == 0
     assert (out / "photos.json").exists()
     assert "2 photos (1 with a location)" in capsys.readouterr().out
+
+
+def test_import_photos_command_reports_a_name_clash(originals, tmp_path, capsys):
+    """
+    Two photos with the same name exit with status 1 and say which files clash.
+    """
+
+    (originals / "sub").mkdir()
+    _write_photo(originals / "sub" / "IMG_0002.jpeg")
+
+    assert import_photos_cli.main(["--source", str(originals), "--photo-dir", str(tmp_path / "out")]) == 1
+    assert "nothing was changed" in capsys.readouterr().err
 
 
 def test_build_site_publishes_the_photos_placed_but_without_coordinates(walk, tmp_path):

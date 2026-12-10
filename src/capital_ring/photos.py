@@ -111,23 +111,47 @@ def load_manifest(photo_dir=PHOTO_DIR):
     return json.loads(path.read_text())
 
 
+def find_originals(source_dir):
+    """
+    Every photo in `source_dir` or any folder inside it, as a dict of lower-case name to path.
+
+    The copies all go into one flat folder named after the originals, so two originals with the same
+    name in different folders (a phone's numbering wraps after IMG_9999) would overwrite each other:
+    that raises a `ValueError` naming both rather than quietly losing one.
+    """
+
+    originals = {}
+    for path in sorted(Path(source_dir).rglob("*")):
+        if path.suffix.lower() not in PHOTO_SUFFIXES or not path.is_file():
+            continue
+        stem = path.stem.lower()
+        if stem in originals:
+            raise ValueError(f"two photos would both be saved as {stem}.jpg: {originals[stem]} and {path}")
+        originals[stem] = path
+
+    return originals
+
+
 def import_photos(source_dir, photo_dir=PHOTO_DIR):
     """
     Write web copies of every photo in `source_dir` into `photo_dir`, with a `photos.json` describing them.
 
-    Captions and `featured` flags already in `photos.json` are kept. Copies of photos no longer in
-    `source_dir` are removed, so taking a photo out of the folder and re-importing drops it.
+    Photos can be sorted into folders inside `source_dir` however is convenient: the folders aren't
+    used, as each photo's stage comes from where it was taken. Captions and `featured` flags already
+    in `photos.json` are kept. Copies of photos no longer in `source_dir` are removed, so taking a
+    photo out and re-importing drops it; but finding no photos at all raises a `ValueError` instead
+    of removing every copy, since that is more likely the wrong folder than an empty one.
     """
 
     source_dir, photo_dir = Path(source_dir), Path(photo_dir)
+    originals = find_originals(source_dir)
+    if not originals:
+        raise ValueError(f"no photos found in {source_dir}")
     photo_dir.mkdir(parents=True, exist_ok=True)
     previous = {entry["file"]: entry for entry in load_manifest(photo_dir)}
 
     entries = []
-    for path in sorted(source_dir.iterdir()):
-        if path.suffix.lower() not in PHOTO_SUFFIXES:
-            continue
-        stem = path.stem.lower()
+    for stem, path in originals.items():
         with Image.open(path) as original:
             taken, location = photo_metadata(original)
             image = ImageOps.exif_transpose(original)

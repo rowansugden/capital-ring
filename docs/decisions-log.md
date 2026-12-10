@@ -1,5 +1,25 @@
 # Decisions log
 
+## 2026-12-10 — Photos can sit in folders; an import that finds none changes nothing
+
+The originals in `photos/` were sorted into one folder per walk (`stage1&2/`, `stage 3/`).
+`import_photos` only looked at files directly inside `photos/`, so it found no photos. It then
+treated every existing web copy as one whose original had been taken out: it deleted them all and
+wrote an empty `photos.json`. That lost the one hand-set `featured` flag. The manifest was restored
+from git.
+
+Now the import searches folders inside `photos/` as well, and writes every copy into the one flat
+`data/raw/photos/` as before. The folder names aren't used, because a photo's stage comes from its
+GPS. Two guards came with the change:
+
+- **A name used twice is an error.** Copies are named after the original, and a phone's numbering
+  wraps after IMG_9999 (`stage 3/` already has IMG_0005 next to IMG_99xx). So two originals in
+  different folders could share a name, and one copy would quietly overwrite the other. The import
+  stops and names both files instead.
+- **Finding no photos is an error, not "remove them all".** An empty result is much more likely
+  to mean the wrong folder than that every photo was meant to go. Taking out some photos still
+  removes their copies as before.
+
 ## 2026-12-03 — A home-screen icon, simplified and drawn in code; the site opens as an app
 
 So the site can be saved to an iPhone's home screen with a proper icon, the pages link an
